@@ -1,0 +1,13 @@
+# Define global platform for iOS
+platform :ios, '13.0'
+
+# CocoaPods target for Flutter
+target 'Runner' do
+  use_frameworks!
+  use_modular_headers!
+
+  # Flutter automatically manages plugin pods in modern Flutter
+end
+
+# Suppress all pod warnings
+inhibit_all_warnings!
