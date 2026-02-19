@@ -8,7 +8,8 @@ abstract class CartModel with _$CartModel {
     required String telescopeId,
     required String telescopeModel,
     required num price,
-    @Default(0.0) double avrRating
+    required String imageUrl,
+    @Default(1) int quantity
 }) = _CartModel;
 
   factory CartModel.fromJson(Map<String, dynamic> json) =>

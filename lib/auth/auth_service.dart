@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -5,6 +6,9 @@ class AuthService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
 
   static User? get currentUser => _auth.currentUser;
+
+  final user = _auth.currentUser;
+
 
   static Future<User> register(String email, String password) async {
     final credential = await _auth.createUserWithEmailAndPassword(

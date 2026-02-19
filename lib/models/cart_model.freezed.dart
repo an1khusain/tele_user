@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CartModel {
 
- String get telescopeId; set telescopeId(String value); String get telescopeModel; set telescopeModel(String value); num get price; set price(num value); double get avrRating; set avrRating(double value);
+ String get telescopeId; set telescopeId(String value); String get telescopeModel; set telescopeModel(String value); num get price; set price(num value); String get imageUrl; set imageUrl(String value); int get quantity; set quantity(int value);
 /// Create a copy of CartModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,7 +30,7 @@ $CartModelCopyWith<CartModel> get copyWith => _$CartModelCopyWithImpl<CartModel>
 
 @override
 String toString() {
-  return 'CartModel(telescopeId: $telescopeId, telescopeModel: $telescopeModel, price: $price, avrRating: $avrRating)';
+  return 'CartModel(telescopeId: $telescopeId, telescopeModel: $telescopeModel, price: $price, imageUrl: $imageUrl, quantity: $quantity)';
 }
 
 
@@ -41,7 +41,7 @@ abstract mixin class $CartModelCopyWith<$Res>  {
   factory $CartModelCopyWith(CartModel value, $Res Function(CartModel) _then) = _$CartModelCopyWithImpl;
 @useResult
 $Res call({
- String telescopeId, String telescopeModel, num price, double avrRating
+ String telescopeId, String telescopeModel, num price, String imageUrl, int quantity
 });
 
 
@@ -58,13 +58,14 @@ class _$CartModelCopyWithImpl<$Res>
 
 /// Create a copy of CartModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? telescopeId = null,Object? telescopeModel = null,Object? price = null,Object? avrRating = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? telescopeId = null,Object? telescopeModel = null,Object? price = null,Object? imageUrl = null,Object? quantity = null,}) {
   return _then(_self.copyWith(
 telescopeId: null == telescopeId ? _self.telescopeId : telescopeId // ignore: cast_nullable_to_non_nullable
 as String,telescopeModel: null == telescopeModel ? _self.telescopeModel : telescopeModel // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as num,avrRating: null == avrRating ? _self.avrRating : avrRating // ignore: cast_nullable_to_non_nullable
-as double,
+as num,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -149,10 +150,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String telescopeId,  String telescopeModel,  num price,  double avrRating)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String telescopeId,  String telescopeModel,  num price,  String imageUrl,  int quantity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CartModel() when $default != null:
-return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRating);case _:
+return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.imageUrl,_that.quantity);case _:
   return orElse();
 
 }
@@ -170,10 +171,10 @@ return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRati
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String telescopeId,  String telescopeModel,  num price,  double avrRating)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String telescopeId,  String telescopeModel,  num price,  String imageUrl,  int quantity)  $default,) {final _that = this;
 switch (_that) {
 case _CartModel():
-return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRating);case _:
+return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.imageUrl,_that.quantity);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -190,10 +191,10 @@ return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRati
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String telescopeId,  String telescopeModel,  num price,  double avrRating)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String telescopeId,  String telescopeModel,  num price,  String imageUrl,  int quantity)?  $default,) {final _that = this;
 switch (_that) {
 case _CartModel() when $default != null:
-return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRating);case _:
+return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.imageUrl,_that.quantity);case _:
   return null;
 
 }
@@ -205,13 +206,14 @@ return $default(_that.telescopeId,_that.telescopeModel,_that.price,_that.avrRati
 @JsonSerializable()
 
 class _CartModel implements CartModel {
-   _CartModel({required this.telescopeId, required this.telescopeModel, required this.price, this.avrRating = 0.0});
+   _CartModel({required this.telescopeId, required this.telescopeModel, required this.price, required this.imageUrl, this.quantity = 1});
   factory _CartModel.fromJson(Map<String, dynamic> json) => _$CartModelFromJson(json);
 
 @override  String telescopeId;
 @override  String telescopeModel;
 @override  num price;
-@override@JsonKey()  double avrRating;
+@override  String imageUrl;
+@override@JsonKey()  int quantity;
 
 /// Create a copy of CartModel
 /// with the given fields replaced by the non-null parameter values.
@@ -228,7 +230,7 @@ Map<String, dynamic> toJson() {
 
 @override
 String toString() {
-  return 'CartModel(telescopeId: $telescopeId, telescopeModel: $telescopeModel, price: $price, avrRating: $avrRating)';
+  return 'CartModel(telescopeId: $telescopeId, telescopeModel: $telescopeModel, price: $price, imageUrl: $imageUrl, quantity: $quantity)';
 }
 
 
@@ -239,7 +241,7 @@ abstract mixin class _$CartModelCopyWith<$Res> implements $CartModelCopyWith<$Re
   factory _$CartModelCopyWith(_CartModel value, $Res Function(_CartModel) _then) = __$CartModelCopyWithImpl;
 @override @useResult
 $Res call({
- String telescopeId, String telescopeModel, num price, double avrRating
+ String telescopeId, String telescopeModel, num price, String imageUrl, int quantity
 });
 
 
@@ -256,13 +258,14 @@ class __$CartModelCopyWithImpl<$Res>
 
 /// Create a copy of CartModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? telescopeId = null,Object? telescopeModel = null,Object? price = null,Object? avrRating = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? telescopeId = null,Object? telescopeModel = null,Object? price = null,Object? imageUrl = null,Object? quantity = null,}) {
   return _then(_CartModel(
 telescopeId: null == telescopeId ? _self.telescopeId : telescopeId // ignore: cast_nullable_to_non_nullable
 as String,telescopeModel: null == telescopeModel ? _self.telescopeModel : telescopeModel // ignore: cast_nullable_to_non_nullable
 as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as num,avrRating: null == avrRating ? _self.avrRating : avrRating // ignore: cast_nullable_to_non_nullable
-as double,
+as num,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

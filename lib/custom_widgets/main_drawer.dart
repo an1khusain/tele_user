@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tele_user/controllers/user_controller.dart';
 
+import '../models/app_user.dart';
 import '../utils/helper_functions.dart';
 
 class MainDrawer extends StatelessWidget {
@@ -12,17 +15,24 @@ class MainDrawer extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 18.0),
-            child:  UserAccountsDrawerHeader(
-              accountName: Text('Anik Hossain', style: TextStyle(color: Theme.of(context).colorScheme.secondary)),
-              accountEmail: Text('anik@email.com', style: TextStyle(color: Theme.of(context).colorScheme.secondary)),
-              currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.white,
-                child: Text(
-                  'A',
-                  style: TextStyle(fontSize: 24),
+            child: UserAccountsDrawerHeader(
+              accountName: Text(
+                'appUser!.userName!',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
-            )
+              accountEmail: Text(
+                '',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
+              ),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: Colors.white,
+                child: Text('A', style: TextStyle(fontSize: 24)),
+              ),
+            ),
           ),
           ListTile(
             onTap: () {},
@@ -30,9 +40,12 @@ class MainDrawer extends StatelessWidget {
             title: Text('Profile'),
           ),
           ListTile(
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+              Get.toNamed('/cart-view');
+            },
             leading: Icon(Icons.shopping_cart),
-            title: Text('Cart Items'),
+            title: Text('My Cart'),
           ),
           ListTile(
             onTap: () {},
@@ -41,7 +54,13 @@ class MainDrawer extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              showDia(context: context, title: 'Logout', body: 'Are you sure?', ac1: 'no', ac2: 'Yes');
+              showDia(
+                context: context,
+                title: 'Logout',
+                body: 'Are you sure?',
+                ac1: 'no',
+                ac2: 'Yes',
+              );
             },
             leading: Icon(Icons.logout_outlined),
             title: Text('Log out'),

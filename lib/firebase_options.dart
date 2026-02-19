@@ -44,7 +44,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '915586192473',
     projectId: 'whatsapp-clone-f10cd',
     databaseURL: 'https://whatsapp-clone-f10cd-default-rtdb.firebaseio.com',
-    storageBucket: 'whatsapp-clone-f10cd.firebasestorage.app',
+    storageBucket: 'whatsapp-clone-f10cd.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
@@ -53,7 +53,9 @@ class DefaultFirebaseOptions {
     messagingSenderId: '915586192473',
     projectId: 'whatsapp-clone-f10cd',
     databaseURL: 'https://whatsapp-clone-f10cd-default-rtdb.firebaseio.com',
-    storageBucket: 'whatsapp-clone-f10cd.firebasestorage.app',
+    storageBucket: 'whatsapp-clone-f10cd.appspot.com',
+    androidClientId: '915586192473-ep4650dp5loho0vdfus7giad5bsjiog2.apps.googleusercontent.com',
+    iosClientId: '915586192473-bunped3vp8shpkr0k5ejseu5ocn4lsc4.apps.googleusercontent.com',
     iosBundleId: 'com.example.teleUser',
   );
 

@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get/get.dart';
+import 'package:tele_user/models/app_user.dart';
+import 'package:tele_user/models/rating_model.dart';
 import '../DB/db_helper.dart';
 import '../models/brand.dart';
 import '../models/image_model.dart';
@@ -15,14 +17,19 @@ class TeleController extends GetxController {
   void onInit() {
     getAllBrand();
     getAllTelescope();
+
     super.onInit();
   }
 
   Telescope findTelescopeById(String id) =>
       telescopeList.firstWhere((e) => e.id == id);
 
-  Future<void> updateTelescopeField(String id, String field, dynamic value) async {
-    return await DbHelper.updateTelescopeField(id, {field : value});
+  Future<void> updateTelescopeField(
+    String id,
+    String field,
+    dynamic value,
+  ) async {
+    return DbHelper.updateTelescopeField(id, {field: value});
   }
 
   Future<void> addTelescope(Telescope telescope) async {
@@ -34,8 +41,26 @@ class TeleController extends GetxController {
     return DbHelper.addBrand(brand);
   }
 
+  Future<void> addRating(String id, AppUser appUser, num rating) async {
+    final ratingModel = RatingModel(appUser: appUser, rating: rating);
+    await DbHelper.addRating(id, ratingModel);
+    final snapShot = await DbHelper.getAllRating(id);
+    final List<RatingModel> ratingList = List.generate(
+      snapShot.docs.length,
+      (index) => RatingModel.fromJson(snapShot.docs[index].data()),
+    );
+    num total = 0;
+    for (final rating in ratingList) {
+      total += rating.rating;
+    }
+    final avgRating = total / ratingList.length;
+    return DbHelper.updateTelescopeField(id, {'avrRating': avgRating});
+  }
+
   Future<void> deleteImage(String id, ImageModel image) async {
-    final photoRef = FirebaseStorage.instance.ref().child('$telescopeDirectory${image.imageName}');
+    final photoRef = FirebaseStorage.instance.ref().child(
+      '$telescopeDirectory${image.imageName}',
+    );
     return await photoRef.delete();
   }
 
@@ -47,7 +72,7 @@ class TeleController extends GetxController {
     DbHelper.getAllBrands().listen((snapshot) {
       brandList = List.generate(
         snapshot.docs.length,
-            (index) => Brand.fromJson(snapshot.docs[index].data()),
+        (index) => Brand.fromJson(snapshot.docs[index].data()),
       );
       update();
     });
@@ -57,12 +82,11 @@ class TeleController extends GetxController {
     DbHelper.getAllTelescopes().listen((snapshot) {
       telescopeList = List.generate(
         snapshot.docs.length,
-            (index) => Telescope.fromJson(snapshot.docs[index].data()),
+        (index) => Telescope.fromJson(snapshot.docs[index].data()),
       );
       update();
     });
   }
-
 
   Future<ImageModel> uploadImage(String imagePath) async {
     final String imageName = 'image${DateTime.now().millisecondsSinceEpoch}';

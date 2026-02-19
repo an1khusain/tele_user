@@ -10,7 +10,8 @@ _CartModel _$CartModelFromJson(Map<String, dynamic> json) => _CartModel(
   telescopeId: json['telescopeId'] as String,
   telescopeModel: json['telescopeModel'] as String,
   price: json['price'] as num,
-  avrRating: (json['avrRating'] as num?)?.toDouble() ?? 0.0,
+  imageUrl: json['imageUrl'] as String,
+  quantity: (json['quantity'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$CartModelToJson(_CartModel instance) =>
@@ -18,5 +19,6 @@ Map<String, dynamic> _$CartModelToJson(_CartModel instance) =>
       'telescopeId': instance.telescopeId,
       'telescopeModel': instance.telescopeModel,
       'price': instance.price,
-      'avrRating': instance.avrRating,
+      'imageUrl': instance.imageUrl,
+      'quantity': instance.quantity,
     };

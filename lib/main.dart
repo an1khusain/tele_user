@@ -60,7 +60,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoute.initial,
+      initialRoute: AppRoute.login,
       getPages: AppRoute.routes,
       title: 'Tele User',
       theme: _buildShrineTheme(),

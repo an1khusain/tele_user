@@ -3,7 +3,7 @@
     "project_number": "915586192473",
     "firebase_url": "https://whatsapp-clone-f10cd-default-rtdb.firebaseio.com",
     "project_id": "whatsapp-clone-f10cd",
-    "storage_bucket": "whatsapp-clone-f10cd.firebasestorage.app"
+    "storage_bucket": "whatsapp-clone-f10cd.appspot.com"
   },
   "client": [
     {
@@ -13,7 +13,12 @@
           "package_name": "com.example.admin"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB4OzB2wv-5ghFLX677v2I-7dvk--GV4b8"
@@ -21,7 +26,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "915586192473-bunped3vp8shpkr0k5ejseu5ocn4lsc4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.teleUser"
+              }
+            }
+          ]
         }
       }
     },
@@ -32,7 +49,12 @@
           "package_name": "com.example.part_one"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB4OzB2wv-5ghFLX677v2I-7dvk--GV4b8"
@@ -40,7 +62,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "915586192473-bunped3vp8shpkr0k5ejseu5ocn4lsc4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.teleUser"
+              }
+            }
+          ]
         }
       }
     },
@@ -51,7 +85,20 @@
           "package_name": "com.example.tele_user"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "915586192473-ep4650dp5loho0vdfus7giad5bsjiog2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tele_user",
+            "certificate_hash": "f3c475a27c5d1df63f0ee5da55437c945481b906"
+          }
+        },
+        {
+          "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB4OzB2wv-5ghFLX677v2I-7dvk--GV4b8"
@@ -59,7 +106,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "915586192473-vnf9lha8q6qaa509lusv502508a57agc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "915586192473-bunped3vp8shpkr0k5ejseu5ocn4lsc4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.teleUser"
+              }
+            }
+          ]
         }
       }
     }

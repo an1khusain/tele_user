@@ -13,7 +13,7 @@ String get generateOrderId =>
 showMsg(BuildContext context, String msg) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 
-showDia({required BuildContext context, required String title, required String body, required String ac1, required String ac2}) {
+showDia({required BuildContext context, required String title, required body, required String ac1, required String ac2}) {
   return showDialog(context: context, builder: (context) => AlertDialog(
     title: Text(title),
     content: Text(body),
