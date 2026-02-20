@@ -47,8 +47,7 @@ class TeleController extends GetxController {
     final snapShot = await DbHelper.getAllRating(id);
     final List<RatingModel> ratingList = List.generate(
       snapShot.docs.length,
-      (index) => RatingModel.fromJson(snapShot.docs[index].data()),
-    );
+      (index) => RatingModel.fromJson(snapShot.docs[index].data()));
     num total = 0;
     for (final rating in ratingList) {
       total += rating.rating;

@@ -20,7 +20,7 @@ class ViewTelescope extends StatefulWidget {
 class _ViewTelescopeState extends State<ViewTelescope> {
   final CartController _cartController = Get.put(CartController());
   final TeleController _teleController = Get.find<TeleController>();
-  final UserController _userController = Get.find<UserController>();
+  final UserController _userController = Get.put(UserController());
   late Telescope telescope;
   late String id;
   double avrRating = 0.0;
@@ -147,7 +147,7 @@ class _ViewTelescopeState extends State<ViewTelescope> {
 
   void _ratingProduct() async {
     EasyLoading.show(status: 'Please Wait');
-    final appUser = _userController.appUser!;
+    final appUser = _userController.appUser.value!;
     await _teleController.addRating(telescope.id!, appUser, avrRating);
     EasyLoading.dismiss();
     Get.snackbar('Successful', 'Thanks for your rating');

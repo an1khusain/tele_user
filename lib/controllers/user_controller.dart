@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
@@ -7,7 +9,9 @@ import 'package:tele_user/models/app_user.dart';
 import 'package:tele_user/models/user_address.dart';
 
 class UserController extends GetxController {
-  AppUser? appUser;
+
+  // Reactive user (nullable)
+  Rxn<AppUser> appUser = Rxn<AppUser>();
 
   Future<void> addUser({
     required User user,
@@ -15,28 +19,42 @@ class UserController extends GetxController {
     String? phone,
     UserAddress? userAddress,
   }) {
-    final appUser = AppUser(
+    final newUser = AppUser(
       uid: user.uid,
       emailAddress: user.email!,
-      userName: user.displayName,
-      phone: user.phoneNumber,
+      userName: name,
+      phone: phone,
       onUserCreation: Timestamp.fromDate(user.metadata.creationTime!),
     );
-    return DbHelper.addUser(appUser);
+    return DbHelper.addUser(newUser);
   }
 
-  getUserInfo() {
+  StreamSubscription<DocumentSnapshot>? _userSubscription;
+
+  void getUserInfo() {
     final user = AuthService.currentUser;
-    if (user != null) return;
-    return DbHelper.getUserInfo(AuthService.currentUser!.uid).listen((event) {
+    if (user == null) return;
+
+    _userSubscription = DbHelper.getUserInfo(user.uid).listen((event) {
       if (event.exists && event.data() != null) {
-        appUser = AppUser.fromJson(event.data()!);
-        update();
+        appUser.value = AppUser.fromJson(event.data()!);
       }
     });
   }
+  void cancelUser() {
+    _userSubscription?.cancel();
+    appUser.value = null;
+  }
 
-  Future<bool> doesUserExist(String uid) => DbHelper.doesUserExist(uid);
+  Future<bool> doesUserExist(String uid) =>
+      DbHelper.doesUserExist(uid);
+
+
+  @override
+  void onClose() {
+    _userSubscription?.cancel();
+    super.onClose();
+  }
 
   @override
   void onInit() {

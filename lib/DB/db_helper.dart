@@ -101,11 +101,7 @@ class DbHelper {
       final teleSnap = await _db.collection(collectionTelescope).doc(cartModel.telescopeId).get();
       final prevStock = teleSnap.data()!['stock'];
       final teleDoc = _db.collection(collectionTelescope).doc(cartModel.telescopeId);
-      if(prevStock > 0) {
-        wb.update(teleDoc, {'stock' : prevStock - cartModel.quantity});
-      } else {
-        wb.update(teleDoc, {'stock' : prevStock});
-      }
+      wb.update(teleDoc, {'stock' : prevStock - cartModel.quantity});
     }
     final userDoc = _db.collection(collectionUser).doc(order.appUser.uid);
     wb.set(userDoc, order.appUser.toJson());

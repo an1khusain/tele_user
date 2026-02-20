@@ -60,7 +60,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
       padding: const EdgeInsets.only(bottom: 25.0),
       child: Center(
         child: ElevatedButton(
-          onPressed: () {
+          onPressed: () async {
             _saveOrder();
           },
           style: ElevatedButton.styleFrom(
@@ -212,7 +212,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
       city: city!,
       postalCode: _zipController.text,
     );
-    final appUser = _userController.appUser;
+    final appUser = _userController.appUser.value;
     appUser!.userAddress = userAddress;
 
     final order = OrderModel(
@@ -237,8 +237,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
 
   void _setAddress() {
     final appUser = _userController.appUser;
-    if (appUser != null && appUser.userAddress != null) {
-      final address = appUser.userAddress!;
+    if (appUser.value != null && appUser.value!.userAddress != null) {
+      final address = appUser.value!.userAddress!;
       _streetController.text = address.streetAddress;
       _zipController.text = address.postalCode;
       city = address.city;
