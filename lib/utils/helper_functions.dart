@@ -28,8 +28,8 @@ showDia({required BuildContext context, required String title, required body, re
       }, child: Text(ac1, style: TextStyle(color: Colors.black),)),
       TextButton(onPressed: () async {
         Navigator.pop(context);
-        await AuthService.logout();
         userController.cancelUser();
+        await AuthService.logout();
         Get.delete<UserController>();
         Get.offAllNamed('/login');
       }, child: Text(ac2, style: TextStyle(color: Colors.redAccent),)),
