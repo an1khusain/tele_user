@@ -7,19 +7,25 @@ initializeApp();
 const msg = getMessaging();
 setGlobalOptions({maxInstances: 10});
 
-exports.sendNotification = onDocumentCreated("Orders/{id}", (event) => {
-    const id = event.params.id;
-    const payload = {
-        notification : {
-            title : "New Order",
-            body : "You have receive a new order",
-        },
-        data : {
-            key : "new order",
-            value : id
-        },
-        topic : "orders"
-    };
-    msg.send(payload);
-    logger.log("order message sent");
+exports.sendOrderNotification = onDocumentCreated("Orders/{id}", (event) => {
+  const topic = "orders";
+  const id = event.params.id;
+  const payload = {
+    notification: {
+      title: "New Order",
+      body: "You have receive a new order",
+    },
+    data: {
+      key: "new order",
+      value: id,
+    },
+    topic: topic,
+  };
+  msg.send(payload)
+      .then((response) => {
+        logger.log("order message sent");
+      })
+      .catch((error) => {
+        logger.log("Error occurred: ", error);
+      });
 });

@@ -58,7 +58,11 @@ class UserController extends GetxController {
 
   @override
   void onInit() {
-    getUserInfo();
+    FirebaseAuth.instance.authStateChanges().listen((user) {
+      if (user != null) {
+        getUserInfo();
+      }
+    });
     super.onInit();
   }
 }
