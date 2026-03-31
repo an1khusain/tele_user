@@ -189,7 +189,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
   }
 
   void _saveOrder() async {
-    if (_userController.appUser == null) {
+    if (_userController.appUser.value == null) {
       showMsg(context, 'User info not loaded yet');
       return;
     }

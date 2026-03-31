@@ -132,6 +132,7 @@ class _ViewTelescopeState extends State<ViewTelescope> {
           ),
           OutlinedButton(
             onPressed: () {
+              Navigator.pop(context);
               _ratingProduct();
             },
             style: ButtonStyle(

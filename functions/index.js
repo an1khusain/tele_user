@@ -13,7 +13,7 @@ exports.sendOrderNotification = onDocumentCreated("Orders/{id}", (event) => {
   const payload = {
     notification: {
       title: "New Order",
-      body: "You have receive a new order",
+      body: "You have received a new order",
     },
     data: {
       key: "new order",
